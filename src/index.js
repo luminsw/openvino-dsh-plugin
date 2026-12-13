@@ -427,6 +427,9 @@ export function apply(ctx, config) {
     disposeRoute = webServer.register({
       kind: "exact",
       path: "/dsh-openvino/status",
+      // DSH 0.3 起 register() 默认 auth: "required"，卡片同源 fetch 会被判未授权；
+      // 该端点只注册在回环 webServer，且自身按 config.token 校验（未配置则免鉴权）。
+      auth: "anonymous",
       handler: async (req, res) => {
         if (!authorized(req)) {
           res.writeHead(401, { "Content-Type": "application/json; charset=utf-8" });
